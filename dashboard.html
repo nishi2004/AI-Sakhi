@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Time Management Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> My Study Dashboard</h1>
+                <div class="streak-counter">
+                    <i class="fas fa-fire"></i>
+                    <span id="streak">0</span> Day Streak!
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Time Distribution Pie Chart -->
+                <div class="card pie-chart-card">
+                    <h2><i class="fas fa-chart-pie"></i> Daily Time Distribution</h2>
+                    <canvas id="timeChart"></canvas>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FF6B9D;"></span>
+                            <span>Study</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #C44569;"></span>
+                            <span>Rest</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FFA07A;"></span>
+                            <span>Exercise</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #98D8C8;"></span>
+                            <span>Leisure</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #6C5CE7;"></span>
+                            <span>Other</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Motivational Quote -->
+                <div class="card quote-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p id="motivationalQuote">Loading...</p>
+                    <button class="refresh-quote" onclick="changeQuote()">
+                        <i class="fas fa-sync-alt"></i> New Quote
+                    </button>
+                </div>
+            </div>
+
+            <!-- Middle Column -->
+            <div class="middle-column">
+                <!-- Clock and Timer -->
+                <div class="card clock-card">
+                    <div class="digital-clock">
+                        <i class="fas fa-clock"></i>
+                        <div id="currentTime">00:00:00</div>
+                        <div id="currentDate">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Pomodoro Timer -->
+                <div class="card timer-card">
+                    <h2><i class="fas fa-stopwatch"></i> Pomodoro Timer</h2>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn start-btn" onclick="startTimer()">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="timer-btn pause-btn" onclick="pauseTimer()">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="timer-btn reset-btn" onclick="resetTimer()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                    <div class="timer-modes">
+                        <button class="mode-btn active" onclick="setMode('pomodoro')">Focus (25m)</button>
+                        <button class="mode-btn" onclick="setMode('short')">Short Break (5m)</button>
+                        <button class="mode-btn" onclick="setMode('long')">Long Break (15m)</button>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Study Progress -->
+                <div class="card progress-card">
+                    <h2><i class="fas fa-chart-line"></i> Today's Progress</h2>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Study Hours</span>
+                            <span id="studyHours">0/8 hrs</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="studyProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Tasks Completed</span>
+                            <span id="tasksCompleted">0/0</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="taskProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- To-Do List -->
+                <div class="card todo-card">
+                    <h2><i class="fas fa-tasks"></i> Today's Tasks</h2>
+                    <div class="add-task">
+                        <input type="text" id="taskInput" placeholder="Add a new task...">
+                        <button onclick="addTask()"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <ul class="todo-list" id="todoList">
+                        <!-- Tasks will be added here dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card stats-card">
+                    <h2><i class="fas fa-star"></i> Quick Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-book"></i>
+                            <div class="stat-value" id="totalStudyTime">0h</div>
+                            <div class="stat-label">Total Study</div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="stat-value" id="completedTasks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-trophy"></i>
+                            <div class="stat-value" id="achievements">0</div>
+                            <div class="stat-label">Achievements</div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-battery-three-quarters"></i>
+                            <div class="stat-value" id="productivity">0%</div>
+                            <div class="stat-label">Productivity</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confettiContainer"></div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

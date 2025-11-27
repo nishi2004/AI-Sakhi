@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Sakhi - Your Academic Learning Companion</title>
+<!-- Google Fonts - Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     Modern Design System - CSS Variables
+     ============================================ */
+  :root {
+    /* Vibrant Student-Friendly Colors */
+    --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-secondary: #FFFFFF;
+    --bg-card: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    
+    /* Energetic Accent Colors */
+    --accent-primary: #FF6B9D;
+    --accent-secondary: #FFC371;
+    --accent-success: #00D4AA;
+    
+    /* Text Colors */
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    
+    /* Border & Shadow */
+    --border-color: #E5E7EB;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* ============================================
+     Base Styles
+     ============================================ */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body { 
+    margin: 0; 
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+  }
+
+  /* Floating motivational elements */
+  body::before {
+    content: '✨';
+    position: fixed;
+    top: 10%;
+    left: 5%;
+    font-size: 40px;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  body::after {
+    content: '🚀';
+    position: fixed;
+    bottom: 10%;
+    right: 5%;
+    font-size: 40px;
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* ============================================
+     Main Content Area - Modern Layout
+     ============================================ */
+  .mainContent {
+    margin-right: 340px;
+    padding: var(--space-2xl);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    margin-left: auto;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mainHeader {
+    margin-bottom: var(--space-xl);
+  }
+
+  .mainHeader h1 {
+    margin: 0 0 var(--space-sm) 0;
+    font-size: 40px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FF6B9D, #FFC371, #FF6B9D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+  }
+
+  .mainHeader p {
+    margin: 0;
+    font-size: 18px;
+    color: white;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  }
+
+  /* ============================================
+     Academic Queries Section - Modern Card
+     ============================================ */
+  .academicSection {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.2);
+    padding: var(--space-xl);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+    border: 3px solid transparent;
+    background-image: linear-gradient(white, white), 
+                      linear-gradient(135deg, #FF6B9D, #FFC371, #00D4AA);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    position: relative;
+  }
+
+  .academicSection::before {
+    content: '💪 You got this! Keep learning!';
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: linear-gradient(135deg, #FF6B9D, #FFC371);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .academicSection h2 {
+    margin: 0 0 var(--space-lg) 0;
+    font-size: 24px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #FF6B9D, #FFC371);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  /* ============================================
+     Chat Box - Modern Design
+     ============================================ */
+  .academicChatBox {
+    flex: 1;
+    padding: var(--space-lg);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-lg);
+    min-height: 400px;
+    max-height: 600px;
+    gap: var(--space-md);
+  }
+
+  /* Custom Scrollbar */
+  .academicChatBox::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .academicChatBox::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .academicChatBox::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+  }
+
+  .academicChatBox::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+  }
+
+  /* ============================================
+     Input Area - Modern Design
+     ============================================ */
+  .academicInputArea {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: flex-end;
+  }
+
+  .inputWrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .academicInputArea input {
+    flex: 1;
+    padding: var(--space-md) 50px var(--space-md) var(--space-md);
+    font-size: 15px;
+    font-family: var(--font-family);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    width: 100%;
+  }
+
+  .academicInputArea input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+
+  .academicInputArea input::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  /* ============================================
+     Voice Input Button - Modern Design
+     ============================================ */
+  .voiceBtn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .voiceBtn:hover {
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: var(--shadow-md);
+  }
+
+  .voiceBtn.listening {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { 
+      transform: translateY(-50%) scale(1);
+      box-shadow: var(--shadow-sm);
+    }
+    50% { 
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  .voiceBtn svg {
+    width: 18px;
+    height: 18px;
+    fill: white;
+  }
+
+  /* ============================================
+     Send Button - Modern Design
+     ============================================ */
+  .academicInputArea .sendBtn {
+    padding: var(--space-md) var(--space-xl);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-family);
+    border: none;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #FF6B9D, #FFC371);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .academicInputArea .sendBtn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .academicInputArea .sendBtn:hover::before {
+    left: 100%;
+  }
+
+  .academicInputArea .sendBtn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.5);
+  }
+
+  .academicInputArea .sendBtn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+  }
+
+  /* ============================================
+     Sidebar - Modern Design
+     ============================================ */
+  .sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 320px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-left: 1px solid var(--border-color);
+    padding: var(--space-xl);
+    overflow-y: auto;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .sidebar h3 {
+    margin: 0 0 var(--space-lg) 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* ============================================
+     Sidebar Cards - Modern Design
+     ============================================ */
+  .card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-primary);
+    background: var(--bg-secondary);
+  }
+
+  .card .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #FF6B9D, #FFC371);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+    animation: iconPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes iconPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* Unique colors for each card */
+  #summarizeCard .icon {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+
+  #recommendationCard .icon {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  }
+
+  #timeManagementCard .icon {
+    background: linear-gradient(135deg, #00D4AA, #00B894);
+  }
+
+  #stressLevelCard .icon {
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+  }
+
+  .card .content {
+    flex: 1;
+  }
+
+  .card h4 {
+    margin: 0 0 2px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* Run project */
+  #runProject {
+    display:block; margin-top:10px; padding:10px 20px; background:#4a90e2;
+    color:white; border:none; border-radius:8px; cursor:pointer;
+  }
+  
+  #runProject:hover { background:#4080cf; }
+
+  /* ============================================
+     Fullscreen Modal - Vibrant Theme
+     ============================================ */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  /* Special animation for stress tracker auto-open */
+  #stressLevelModal.active .chatContainer {
+    animation: slideInFromRight 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  @keyframes slideInFromRight {
+    from {
+      transform: translateX(100%) scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+  }
+
+  .chatContainer {
+    width: 90%;
+    max-width: 1200px;
+    height: 90vh;
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 3px solid transparent;
+    background-image: linear-gradient(white, white), 
+                      linear-gradient(135deg, #FF6B9D, #FFC371, #00D4AA);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .chatHeader {
+    background: linear-gradient(135deg, #FF6B9D, #FFC371);
+    color: white;
+    padding: var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+    position: relative;
+  }
+
+  .chatHeader::after {
+    content: '✨ Transform your notes!';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #00D4AA, #00B894);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 212, 170, 0.3);
+  }
+
+  .chatHeader h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .closeBtn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .closeBtn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  .chatBox {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: #eef3fc;
+  }
+
+  .chatInputArea {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ccc;
+    background: white;
+  }
+
+  .chatInputArea input, .chatInputArea textarea {
+    flex:1; padding:10px 12px; font-size:15px; border:1px solid #bbb;
+    border-radius:8px; resize:none;
+  }
+
+  .chatInputArea .sendBtn {
+    margin-left:10px; background:#4a90e2; color:white; border:none;
+    padding:10px 20px; border-radius:8px; cursor:pointer;
+  }
+
+  /* ============================================
+     Message Bubbles - Modern Design
+     ============================================ */
+  .userMsg, .summaryUserMsg {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #FF6B9D, #FFC371);
+    color: white;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 var(--radius-lg);
+    max-width: 70%;
+    font-size: 15px;
+    line-height: 1.5;
+    animation: slideInRight 0.3s ease-out, glow 2s ease-in-out infinite;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+    word-wrap: break-word;
+    font-weight: 500;
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3); }
+    50% { box-shadow: 0 4px 20px rgba(255, 107, 157, 0.5); }
+  }
+
+  .botMsg, .summaryBotMsg {
+    align-self: flex-start;
+    background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+    color: var(--text-primary);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 0;
+    max-width: 70%;
+    font-size: 15px;
+    line-height: 1.5;
+    animation: slideInLeft 0.3s ease-out;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    border: 2px solid #667eea;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* ============================================
+     File Upload & Camera Controls - Vibrant Theme
+     ============================================ */
+  .uploadControls {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+    border-top: 2px solid #667eea;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .uploadBtn, .cameraBtn, .downloadBtn {
+    padding: 10px 20px;
+    border-radius: var(--radius-lg);
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-family);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .uploadBtn {
+    background: linear-gradient(135deg, #00D4AA, #00B894);
+    color: white;
+  }
+
+  .uploadBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 212, 170, 0.4);
+  }
+
+  .cameraBtn {
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    color: white;
+  }
+
+  .cameraBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(252, 182, 159, 0.4);
+  }
+
+  .downloadBtn {
+    background: linear-gradient(135deg, #FF6B9D, #FFC371);
+    color: white;
+  }
+
+  .downloadBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 107, 157, 0.4);
+  }
+
+  .fileInput {
+    display:none;
+  }
+
+  .fileName {
+    font-size:13px; color:#666; font-style:italic;
+  }
+
+  /* Camera modal */
+  .cameraModal {
+    display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.8); z-index:3000; justify-content:center;
+    align-items:center;
+  }
+
+  .cameraContainer {
+    background:white; padding:20px; border-radius:12px;
+    max-width:600px; width:90%;
+  }
+
+  .cameraContainer video {
+    width:100%; border-radius:8px; margin-bottom:15px;
+  }
+
+  .cameraContainer canvas {
+    display:none;
+  }
+
+  .cameraControls {
+    display:flex; gap:10px; justify-content:center;
+  }
+
+  .captureBtn, .closeCameraBtn {
+    padding:10px 20px; border-radius:8px; border:none;
+    cursor:pointer; font-size:14px; font-weight:500;
+  }
+
+  .captureBtn {
+    background:#4a90e2; color:white;
+  }
+
+  .closeCameraBtn {
+    background:#999; color:white;
+  }
+
+  /* Loading indicators and progress bars */
+  .loadingIndicator {
+    display:inline-block; margin-left:10px;
+    animation:spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform:rotate(0deg); }
+    100% { transform:rotate(360deg); }
+  }
+
+  .progressBar {
+    width:100%; height:4px; background:#e0e0e0;
+    border-radius:2px; overflow:hidden; margin:10px 0;
+  }
+
+  .progressFill {
+    height:100%; background:#4a90e2;
+    transition:width 0.3s ease; width:0%;
+  }
+
+  .typingIndicator {
+    display:inline-flex; align-items:center; gap:4px;
+    padding:10px 14px; background:#e5e5e5;
+    border-radius:14px 14px 14px 0; margin:6px 0;
+  }
+
+  .typingIndicator span {
+    width:8px; height:8px; background:#999;
+    border-radius:50%; animation:typing 1.4s infinite;
+  }
+
+  .typingIndicator span:nth-child(2) { animation-delay:0.2s; }
+  .typingIndicator span:nth-child(3) { animation-delay:0.4s; }
+
+  @keyframes typing {
+    0%, 60%, 100% { transform:translateY(0); }
+    30% { transform:translateY(-10px); }
+  }
+
+  .cacheIndicator {
+    display:inline-block; padding:2px 8px; background:#5cb85c;
+    color:white; border-radius:4px; font-size:11px;
+    margin-left:8px; font-weight:500;
+  }
+
+  .streamingText {
+    white-space:pre-wrap; word-wrap:break-word;
+  }
+
+  /* Recommendation Panel */
+  .recommendationPanel {
+    position:fixed; right:320px; top:0; width:350px; height:100vh;
+    background:white; box-shadow:-2px 0 15px rgba(0,0,0,0.1);
+    transform:translateX(100%); transition:transform 0.4s ease;
+    z-index:1000; overflow-y:auto; display:none;
+  }
+
+  .recommendationPanel.active {
+    transform:translateX(0); display:block;
+  }
+
+  .recHeader {
+    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color:white; padding:20px; position:sticky; top:0; z-index:10;
+  }
+
+  .recHeader h3 {
+    margin:0 0 5px 0; font-size:20px; display:flex;
+    align-items:center; gap:10px;
+  }
+
+  .recHeader p {
+    margin:0; font-size:13px; opacity:0.9;
+  }
+
+  .closeRecBtn {
+    position:absolute; top:15px; right:15px; background:rgba(255,255,255,0.2);
+    border:none; color:white; width:30px; height:30px; border-radius:50%;
+    cursor:pointer; font-size:20px; display:flex; align-items:center;
+    justify-content:center; transition:background 0.3s ease;
+  }
+
+  .closeRecBtn:hover {
+    background:rgba(255,255,255,0.3);
+  }
+
+  .recContent {
+    padding:20px;
+  }
+
+  .recSection {
+    margin-bottom:25px;
+  }
+
+  .recSection h4 {
+    margin:0 0 15px 0; font-size:16px; color:#333;
+    display:flex; align-items:center; gap:8px;
+    padding-bottom:10px; border-bottom:2px solid #f0f0f0;
+  }
+
+  /* PDF Recommendations */
+  .pdfItem {
+    background:linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border-radius:12px; padding:12px; margin-bottom:10px;
+    cursor:pointer; transition:all 0.3s ease;
+    display:flex; align-items:center; gap:10px;
+  }
+
+  .pdfItem:hover {
+    transform:translateX(-5px);
+    box-shadow:0 4px 12px rgba(252, 182, 159, 0.3);
+  }
+
+  .pdfIcon {
+    width:40px; height:40px; background:white; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; flex-shrink:0;
+  }
+
+  .pdfInfo {
+    flex:1; min-width:0;
+  }
+
+  .pdfInfo h5 {
+    margin:0 0 3px 0; font-size:14px; color:#333;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+
+  .pdfInfo p {
+    margin:0; font-size:11px; color:#666;
+  }
+
+  /* Video Recommendations */
+  .videoItem {
+    background:white; border-radius:12px; overflow:hidden;
+    margin-bottom:12px; cursor:pointer; transition:all 0.3s ease;
+    border:1px solid #f0f0f0;
+  }
+
+  .videoItem:hover {
+    transform:translateY(-3px);
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  }
+
+  .videoThumb {
+    width:100%; height:120px; background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+
+  .videoThumb img {
+    width:100%; height:100%; object-fit:cover;
+  }
+
+  .playIcon {
+    position:absolute; width:40px; height:40px; background:rgba(255,255,255,0.9);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:18px; color:#f5576c;
+  }
+
+  .videoInfo {
+    padding:10px;
+  }
+
+  .videoInfo h5 {
+    margin:0 0 5px 0; font-size:13px; color:#333;
+    display:-webkit-box; 
+    -webkit-line-clamp:2; 
+    line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden; line-height:1.4;
+  }
+
+  .videoInfo p {
+    margin:0; font-size:11px; color:#666;
+  }
+
+  /* Empty State */
+  .emptyState {
+    text-align:center; padding:40px 20px; color:#999;
+  }
+
+  .emptyState svg {
+    width:60px; height:60px; margin-bottom:15px; opacity:0.3;
+  }
+
+  .emptyState p {
+    margin:0; font-size:14px;
+  }
+
+  /* Motivational Badge */
+  .motivationalBadge {
+    background:linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color:white; padding:8px 15px; border-radius:20px;
+    font-size:12px; display:inline-flex; align-items:center;
+    gap:6px; margin-bottom:15px; font-weight:500;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .mainContent {
+      margin-right:0; padding:20px;
+    }
+
+    .sidebar {
+      position:relative; width:100%; height:auto;
+      box-shadow:0 -2px 10px rgba(0,0,0,0.1);
+      order:2;
+    }
+
+    .mainHeader h1 {
+      font-size:24px;
+    }
+
+    .academicSection {
+      padding:20px;
+    }
+
+    .academicChatBox {
+      min-height:300px;
+    }
+
+    .recommendationPanel {
+      right:0; width:100%; z-index:2000;
+    }
+
+    .recommendationPanel.active {
+      transform:translateX(0);
+    }
+  }
+
+  /* ============================================
+     Responsive Design - Mobile & Tablet
+     ============================================ */
+  
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .mainContent {
+      margin-right: 0;
+      padding: var(--space-lg);
+    }
+    
+    .sidebar {
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .sidebar.active {
+      transform: translateX(0);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .mainContent {
+      padding: var(--space-md);
+    }
+    
+    .mainHeader h1 {
+      font-size: 28px;
+    }
+    
+    .mainHeader p {
+      font-size: 16px;
+    }
+    
+    .academicSection {
+      padding: var(--space-md);
+    }
+    
+    .academicChatBox {
+      min-height: 300px;
+    }
+    
+    .userMsg, .botMsg, .summaryUserMsg, .summaryBotMsg {
+      max-width: 85%;
+    }
+    
+    .sidebar {
+      width: 100%;
+    }
+    
+    .academicInputArea {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .academicInputArea .sendBtn {
+      width: 100%;
+    }
+  }
+
+  /* Small Mobile */
+  @media (max-width: 480px) {
+    .mainHeader h1 {
+      font-size: 24px;
+    }
+    
+    .mainHeader p {
+      font-size: 14px;
+    }
+    
+    .card {
+      padding: var(--space-sm);
+    }
+    
+    .card .icon {
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- === Main Content Area === -->
+<div class="mainContent">
+  <div class="mainHeader">
+    <h1>🎓 AI Sakhi - Academic Assistant</h1>
+    <p>Ask any academic question and get detailed, comprehensive answers</p>
+  </div>
+
+  <div class="academicSection">
+    <h2><span>🤔</span> Academic Queries</h2>
+    <div id="mainChatMessages" class="academicChatBox"></div>
+    <div class="academicInputArea">
+      <div class="inputWrapper">
+        <input id="mainUserQuestion" type="text" placeholder="Type your academic question here..." />
+        <button id="voiceInputBtn" class="voiceBtn" title="Click to speak">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+          </svg>
+        </button>
+      </div>
+      <button id="mainSendQuery" class="sendBtn">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- === Recommendation Panel === -->
+<div id="recommendationPanel" class="recommendationPanel">
+  <div class="recHeader">
+    <button class="closeRecBtn" onclick="closeRecommendations()">×</button>
+    <h3>💡 Smart Recommendations</h3>
+    <p>Based on your query</p>
+  </div>
+  <div class="recContent">
+    <div class="motivationalBadge">
+      <span>✨</span>
+      <span>Keep learning, you're doing great!</span>
+    </div>
+    
+    <!-- PDF Recommendations -->
+    <div class="recSection">
+      <h4><span>📚</span> Recommended Notes</h4>
+      <div id="pdfRecommendations">
+        <div class="emptyState">
+          <p>Ask a question to get PDF recommendations!</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Video Recommendations -->
+    <div class="recSection">
+      <h4><span>🎥</span> Related Videos</h4>
+      <div id="videoRecommendations">
+        <div class="emptyState">
+          <p>Ask a question to get video recommendations!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- === Sidebar === -->
+<div class="sidebar">
+  <h3>What else can I help you with?</h3>
+
+  <div class="card" id="summarizeCard">
+    <div class="icon">📝</div>
+    <div class="content">
+      <h4>Summarize Notes</h4>
+      <p>Convert lengthy notes into key points.</p>
+    </div>
+  </div>
+
+  <div class="card" id="recommendationCard">
+    <div class="icon">💡</div>
+    <div class="content">
+      <h4>Recommendation System</h4>
+      <p>Get personalized study suggestions.</p>
+    </div>
+  </div>
+
+  <div class="card" id="timeManagementCard">
+    <div class="icon">⏰</div>
+    <div class="content">
+      <h4>Time Management</h4>
+      <p>Plan your study with smart schedules.</p>
+    </div>
+  </div>
+
+  <div class="card" id="stressLevelCard">
+    <div class="icon">😌</div>
+    <div class="content">
+      <h4>Stress Level Tracker</h4>
+      <p>Monitor and manage your stress levels.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- === Summarize Notes Fullscreen Modal === -->
+<div id="summarizeModal" class="modal">
+  <div class="chatContainer">
+    <div class="chatHeader">
+      <h2>AI Sakhi - Summarize Notes</h2>
+      <button class="closeBtn" onclick="closeModal('summarizeModal')">×</button>
+    </div>
+    <div id="summarizeMessages" class="chatBox"></div>
+    
+    <!-- Upload Controls -->
+    <div class="uploadControls">
+      <input type="file" id="fileInput" class="fileInput" accept=".pdf,.jpg,.jpeg,.png,.bmp,.tiff,.webp">
+      <button class="uploadBtn" onclick="document.getElementById('fileInput').click()">📁 Upload File</button>
+      <button class="cameraBtn" id="openCamera">📷 Use Camera</button>
+      <button class="downloadBtn" id="downloadPDF" style="display:none;">📥 Download PDF</button>
+      <span id="fileNameDisplay" class="fileName"></span>
+    </div>
+    
+    <div class="chatInputArea">
+      <textarea id="userNotes" rows="2" placeholder="Paste your notes or text here..."></textarea>
+      <button id="sendSummarize" class="sendBtn">Summarize</button>
+    </div>
+  </div>
+</div>
+
+<!-- === Camera Modal === -->
+<div id="cameraModal" class="cameraModal">
+  <div class="cameraContainer">
+    <h3 style="margin-top:0;">Capture Notes</h3>
+    <video id="cameraVideo" autoplay></video>
+    <canvas id="cameraCanvas"></canvas>
+    <div class="cameraControls">
+      <button class="captureBtn" id="captureBtn">📸 Capture</button>
+      <button class="closeCameraBtn" id="closeCamera">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- === Stress Level Tracker Modal === -->
+<div id="stressLevelModal" class="modal">
+  <div class="chatContainer">
+    <div class="chatHeader">
+      <h2>😌 Stress Level Tracker</h2>
+      <button class="closeBtn" onclick="closeModal('stressLevelModal')">×</button>
+    </div>
+    <div class="chatBox" style="padding: var(--space-xl); background: linear-gradient(135deg, #f0f4ff, #e8f0ff);">
+      
+      <!-- Current Stress Level Display with Circular Gauge -->
+      <div style="text-align: center; margin-bottom: var(--space-xl);">
+        <h3 style="font-size: 24px; color: var(--text-primary); margin-bottom: var(--space-md);">How are you feeling today?</h3>
+        
+        <!-- Circular Stress Gauge -->
+        <div style="position: relative; width: 200px; height: 200px; margin: var(--space-lg) auto;">
+          <svg width="200" height="200" style="transform: rotate(-90deg);">
+            <!-- Background circle -->
+            <circle cx="100" cy="100" r="85" fill="none" stroke="#e0e0e0" stroke-width="15"/>
+            <!-- Animated stress level circle -->
+            <circle id="stressGaugeCircle" cx="100" cy="100" r="85" fill="none" 
+                    stroke="url(#stressGradient)" stroke-width="15" 
+                    stroke-dasharray="534" stroke-dashoffset="401"
+                    style="transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease; stroke-linecap: round;"/>
+            <!-- Gradient definition -->
+            <defs>
+              <linearGradient id="stressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00D4AA;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#FFC371;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#FF6B9D;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <!-- Center content -->
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+            <div id="stressEmoji" style="font-size: 60px; margin-bottom: 8px; transition: all 0.3s ease;">😌</div>
+            <div id="stressScoreText" style="font-size: 32px; font-weight: 700; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3</div>
+            <div style="font-size: 11px; color: #999; margin-top: 4px;">out of 10</div>
+          </div>
+        </div>
+        
+        <div id="stressLevelText" style="font-size: 20px; font-weight: 600; background: linear-gradient(135deg, #FF6B9D, #FFC371); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: var(--space-md); transition: all 0.3s ease;">Calm & Focused</div>
+        
+        <!-- Voice Detection Button -->
+        <button id="stressVoiceBtn" style="margin-top: var(--space-lg); background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 12px 24px; border-radius: 30px; cursor: pointer; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); transition: all 0.3s ease; margin-left: auto; margin-right: auto;">
+          <span style="font-size: 20px;">🎤</span>
+          <span>Speak to Detect Stress</span>
+        </button>
+        
+        <!-- Real-time Analysis Status -->
+        <div id="realTimeAnalysisStatus" style="margin-top: var(--space-lg); padding: var(--space-lg); background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)); border-radius: var(--radius-lg); border: 2px solid rgba(102, 126, 234, 0.2); display: none; animation: fadeIn 0.5s ease;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <div class="pulse-dot" style="width: 12px; height: 12px; background: #667eea; border-radius: 50%; animation: pulse 1.5s ease-in-out infinite;"></div>
+            <span style="font-size: 15px; color: #667eea; font-weight: 600;">🎤 Analyzing your voice...</span>
+          </div>
+          <div style="font-size: 13px; color: #999; line-height: 1.6;">
+            Detecting emotional tone and stress level from your speech patterns...
+          </div>
+          <!-- Progress bar -->
+          <div style="margin-top: 12px; height: 4px; background: rgba(102, 126, 234, 0.1); border-radius: 2px; overflow: hidden;">
+            <div id="analysisProgressBar" style="height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); width: 0%; transition: width 2s ease; border-radius: 2px;"></div>
+          </div>
+        </div>
+        
+        <!-- Auto-detected badge -->
+        <div id="autoDetectedBadge" style="display: none; margin-top: var(--space-md); padding: 8px 16px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); border-radius: 20px; font-size: 13px; color: #667eea; font-weight: 600; animation: fadeIn 0.5s ease; text-align: center;">
+          ✨ Auto-detected from your voice input
+        </div>
+      </div>
+
+      <!-- Stress Relief Tips (Dynamic) -->
+      <div id="stressTips" style="background: white; padding: var(--space-lg); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border-left: 4px solid #00D4AA; transition: all 0.4s ease;">
+        <h4 id="stressTipsTitle" style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-sm); display: flex; align-items: center; gap: 8px;">
+          💡 Quick Stress Relief Tips
+        </h4>
+        <div id="stressTipsContent" style="color: var(--text-secondary); line-height: 1.8;">
+          <ul style="margin: 0; padding-left: 20px;">
+            <li>Take 5 deep breaths 🌬️</li>
+            <li>Stretch for 2 minutes 🤸</li>
+            <li>Drink water 💧</li>
+            <li>Take a short walk 🚶</li>
+            <li>Listen to calming music 🎵</li>
+          </ul>
+        </div>
+        <div id="stressAnalysisReason" style="margin-top: var(--space-md); padding: var(--space-sm); background: #f8f9fa; border-radius: var(--radius-sm); font-size: 13px; color: #666; display: none;">
+          <strong>Analysis:</strong> <span id="reasonText"></span>
+        </div>
+      </div>
+
+      <!-- YouTube Stress Relief Videos (Dynamic) -->
+      <div id="stressVideosSection" style="background: white; padding: var(--space-lg); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-top: var(--space-lg); display: none; animation: fadeIn 0.5s ease;">
+        <h4 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 8px;">
+          📺 Recommended Stress Relief Videos
+        </h4>
+        <div id="stressVideosContent" style="display: grid; gap: var(--space-md);">
+          <!-- Videos will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <!-- Motivational Quote -->
+      <div style="background: linear-gradient(135deg, #FF6B9D, #FFC371); padding: var(--space-lg); border-radius: var(--radius-lg); margin-top: var(--space-lg); text-align: center; color: white; box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);">
+        <p style="font-size: 16px; font-weight: 500; margin: 0; font-style: italic;">
+          "You've got this! Take it one step at a time. 💪✨"
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // === Modal Controls ===
+  document.getElementById('summarizeCard').onclick = () =>
+    document.getElementById('summarizeModal').style.display = 'flex';
+  document.getElementById('stressLevelCard').onclick = () =>
+    document.getElementById('stressLevelModal').style.display = 'flex';
+  document.getElementById('recommendationCard').onclick = () => {
+    const panel = document.getElementById('recommendationPanel');
+    panel.classList.toggle('active');
+  };
+
+  function closeRecommendations() {
+    document.getElementById('recommendationPanel').classList.remove('active');
+  }
+  document.getElementById('timeManagementCard').onclick = () =>
+    window.location.href = '/dashboard';
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  // === Academic Chat Logic (Main Area) ===
+  const chatBox = document.getElementById('mainChatMessages');
+  const sendBtn = document.getElementById('mainSendQuery');
+  const input = document.getElementById('mainUserQuestion');
+
+  function appendMessage(sender, text, options = {}) {
+    const msg = document.createElement('div');
+    msg.className = sender === 'user' ? 'userMsg' : 'botMsg';
+    
+    if (options.isStreaming) {
+      msg.classList.add('streamingText');
+    }
+    
+    msg.textContent = text;
+    
+    if (options.cached) {
+      const cacheTag = document.createElement('span');
+      cacheTag.className = 'cacheIndicator';
+      cacheTag.textContent = '⚡ Cached';
+      msg.appendChild(cacheTag);
+    }
+    
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    return msg;
+  }
+
+  function showTypingIndicator() {
+    const indicator = document.createElement('div');
+    indicator.className = 'typingIndicator';
+    indicator.id = 'typingIndicator';
+    indicator.innerHTML = '<span></span><span></span><span></span>';
+    chatBox.appendChild(indicator);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    return indicator;
+  }
+
+  function removeTypingIndicator() {
+    const indicator = document.getElementById('typingIndicator');
+    if (indicator) indicator.remove();
+  }
+
+  sendBtn.onclick = async () => {
+    const question = input.value.trim();
+    if (!question) return;
+    
+    appendMessage('user', question);
+    input.value = '';
+    
+    // Show typing indicator
+    const typingIndicator = showTypingIndicator();
+    
+    try {
+      // Try streaming first for better UX
+      const useStreaming = true;
+      
+      if (useStreaming) {
+        const res = await fetch('/ask', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({question, stream: true})
+        });
+        
+        removeTypingIndicator();
+        const botMsg = appendMessage('bot', '', {isStreaming: true});
+        
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let fullText = '';
+        
+        while (true) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          
+          const chunk = decoder.decode(value);
+          const lines = chunk.split('\n');
+          
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              try {
+                const data = JSON.parse(line.slice(6));
+                if (data.chunk) {
+                  fullText += data.chunk;
+                  botMsg.textContent = fullText;
+                  chatBox.scrollTop = chatBox.scrollHeight;
+                }
+              } catch (e) {}
+            }
+          }
+        }
+        
+        // Generate recommendations after answer is complete
+        generateRecommendations(question);
+      } else {
+        // Fallback to regular request
+        const res = await fetch('/ask', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({question})
+        });
+        const data = await res.json();
+        
+        removeTypingIndicator();
+        appendMessage('bot', data.answer, {cached: data.cached});
+      }
+    } catch (err) {
+      removeTypingIndicator();
+      appendMessage('bot', "Error: Could not reach the server.");
+    }
+  };
+
+  input.addEventListener("keypress", e => { if (e.key === "Enter") sendBtn.click(); });
+
+  // === Voice Input Feature ===
+  const voiceBtn = document.getElementById('voiceInputBtn');
+  let recognition = null;
+  let isListening = false;
+
+  // Check if browser supports speech recognition
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = 'en-US';
+
+    recognition.onstart = () => {
+      isListening = true;
+      voiceBtn.classList.add('listening');
+      voiceBtn.title = 'Listening... Speak now!';
+    };
+
+    recognition.onresult = async (event) => {
+      const transcript = event.results[0][0].transcript;
+      input.value = transcript;
+      input.focus();
+      
+      // Automatically analyze stress from voice input
+      console.log('[Voice Stress] Analyzing stress from academic query...');
+      analyzeStressFromVoice(transcript);
+    };
+
+    recognition.onerror = (event) => {
+      console.error('Speech recognition error:', event.error);
+      isListening = false;
+      voiceBtn.classList.remove('listening');
+      voiceBtn.title = 'Click to speak';
+      if (event.error === 'no-speech') {
+        alert('No speech detected. Please try again.');
+      } else if (event.error === 'not-allowed') {
+        alert('Microphone access denied. Please allow microphone access in browser settings.');
+      }
+    };
+
+    recognition.onend = () => {
+      isListening = false;
+      voiceBtn.classList.remove('listening');
+      voiceBtn.title = 'Click to speak';
+    };
+
+    voiceBtn.onclick = () => {
+      if (isListening) {
+        recognition.stop();
+      } else {
+        try {
+          recognition.start();
+        } catch (error) {
+          console.error('Error starting recognition:', error);
+        }
+      }
+    };
+  } else {
+    voiceBtn.style.display = 'none';
+    console.warn('Speech recognition not supported in this browser');
+  }
+
+  // === Dynamic Recommendation System ===
+  let lastQuery = '';
+
+  function generateRecommendations(query) {
+    lastQuery = query;
+    
+    // Show recommendation panel
+    document.getElementById('recommendationPanel').classList.add('active');
+    
+    // Generate PDF recommendations based on query
+    generatePDFRecommendations(query);
+    
+    // Generate YouTube video recommendations
+    generateVideoRecommendations(query);
+  }
+
+  function generatePDFRecommendations(query) {
+    const pdfContainer = document.getElementById('pdfRecommendations');
+    
+    // Generate AI-powered PDF notes based on the query
+    const pdfNote = {
+      title: `Study Notes: ${query}`,
+      description: 'AI-Generated Comprehensive Notes',
+      topic: query
+    };
+
+    // Render PDF note with download functionality
+    pdfContainer.innerHTML = `
+      <div class="pdfItem" onclick="downloadGeneratedNotes('${query.replace(/'/g, "\\'")}')"
+           style="background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:white;">
+        <div class="pdfIcon" style="background:rgba(255,255,255,0.2);">📄</div>
+        <div class="pdfInfo">
+          <h5 style="color:white;">${pdfNote.title}</h5>
+          <p style="color:rgba(255,255,255,0.9);">${pdfNote.description}</p>
+        </div>
+      </div>
+      <div style="margin-top:10px; padding:10px; background:#f0f4ff; border-radius:8px; font-size:12px; color:#666;">
+        <strong>💡 Tip:</strong> Click above to download comprehensive AI-generated study notes on this topic!
+      </div>
+    `;
+  }
+  
+  async function downloadGeneratedNotes(topic) {
+    try {
+      console.log('[PDF Download] Starting for topic:', topic);
+      
+      // Show loading state
+      const pdfContainer = document.getElementById('pdfRecommendations');
+      const originalContent = pdfContainer.innerHTML;
+      pdfContainer.innerHTML = `
+        <div style="padding:20px; text-align:center; color:#666;">
+          <div class="loadingIndicator" style="display:inline-block; width:30px; height:30px; border:3px solid #f3f3f3; border-top:3px solid #667eea; border-radius:50%;"></div>
+          <p style="margin-top:10px;">Generating your notes...</p>
+          <p style="font-size:11px; color:#999; margin-top:5px;">This may take 10-30 seconds</p>
+        </div>
+      `;
+      
+      // Request PDF generation from backend
+      console.log('[PDF Download] Sending request to backend...');
+      const response = await fetch('/generate-notes-pdf', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({topic: topic})
+      });
+      
+      console.log('[PDF Download] Response status:', response.status);
+      
+      if (response.ok) {
+        console.log('[PDF Download] Response OK, getting blob...');
+        const blob = await response.blob();
+        console.log('[PDF Download] Blob size:', blob.size, 'bytes');
+        
+        if (blob.size < 100) {
+          throw new Error('PDF file is too small, generation may have failed');
+        }
+        
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Notes_${topic.replace(/[^a-z0-9]/gi, '_')}.pdf`;
+        document.body.appendChild(a);
+        console.log('[PDF Download] Triggering download...');
+        a.click();
+        
+        // Small delay before cleanup
+        setTimeout(() => {
+          window.URL.revokeObjectURL(url);
+          document.body.removeChild(a);
+        }, 100);
+        
+        // Show success message
+        pdfContainer.innerHTML = `
+          <div style="padding:20px; text-align:center; color:#5cb85c;">
+            <div style="font-size:40px;">✅</div>
+            <p style="margin-top:10px; font-weight:500;">Notes downloaded successfully!</p>
+            <p style="font-size:11px; color:#666; margin-top:5px;">Check your downloads folder</p>
+          </div>
+        `;
+        
+        // Restore original content after 3 seconds
+        setTimeout(() => {
+          pdfContainer.innerHTML = originalContent;
+        }, 3000);
+      } else {
+        const errorData = await response.json();
+        console.error('[PDF Download] Error response:', errorData);
+        throw new Error(errorData.error || 'Failed to generate notes');
+      }
+    } catch (error) {
+      console.error('[PDF Download] Error:', error);
+      const pdfContainer = document.getElementById('pdfRecommendations');
+      pdfContainer.innerHTML = `
+        <div style="padding:20px; text-align:center; color:#d9534f;">
+          <div style="font-size:40px;">❌</div>
+          <p style="margin-top:10px; font-weight:500;">Failed to generate notes</p>
+          <p style="font-size:11px; color:#666; margin-top:5px;">${error.message}</p>
+          <button onclick="generatePDFRecommendations('${topic.replace(/'/g, "\\'")}')" 
+                  style="margin-top:10px; padding:8px 16px; background:#667eea; color:white; border:none; border-radius:6px; cursor:pointer;">
+            Try Again
+          </button>
+        </div>
+      `;
+    }
+  }
+
+  function generateVideoRecommendations(query) {
+    const videoContainer = document.getElementById('videoRecommendations');
+    
+    // Show loading state
+    videoContainer.innerHTML = '<div class="emptyState"><p>Loading video...</p></div>';
+    
+    // Create YouTube search URL for most popular/relevant video
+    const searchQuery = encodeURIComponent(query + ' tutorial explained');
+    
+    // Generate single video recommendation with search for most viewed
+    setTimeout(() => {
+      const videoRecommendation = {
+        title: query + ' - Educational Tutorial',
+        channel: 'Top Educational Content',
+        description: 'Most popular educational video on this topic',
+        searchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(query + ' tutorial')}&sp=CAMSAhAB`
+        // sp=CAMSAhAB is YouTube's parameter for sorting by view count
+      };
+      
+      renderSingleVideo(videoRecommendation);
+    }, 300);
+  }
+  
+  function renderSingleVideo(video) {
+    const videoContainer = document.getElementById('videoRecommendations');
+    
+    videoContainer.innerHTML = `
+      <div class="videoItem" onclick="window.open('${video.searchUrl}', '_blank')"
+           style="border:2px solid #667eea;">
+        <div class="videoThumb" style="height:150px;">
+          <div class="playIcon" style="width:50px; height:50px; font-size:24px;">▶</div>
+        </div>
+        <div class="videoInfo" style="padding:15px;">
+          <h5 style="font-size:14px; margin-bottom:8px;">${video.title}</h5>
+          <p style="margin-bottom:5px;">${video.channel}</p>
+          <p style="font-size:10px; color:#999;">🔥 ${video.description}</p>
+        </div>
+      </div>
+      <div style="margin-top:10px; padding:10px; background:#f0f4ff; border-radius:8px; font-size:12px; color:#666;">
+        <strong>📺 Note:</strong> This will show you the most viewed educational videos on YouTube for this topic.
+      </div>
+    `;
+  }
+
+
+  // === Stress Level Tracker Logic ===
+  const stressEmoji = document.getElementById('stressEmoji');
+  const stressLevelText = document.getElementById('stressLevelText');
+  const stressGaugeCircle = document.getElementById('stressGaugeCircle');
+  const stressScoreText = document.getElementById('stressScoreText');
+  const autoDetectedBadge = document.getElementById('autoDetectedBadge');
+  
+  // Track current stress level globally (starts at 3)
+  let currentStressLevel = 3;
+
+  const stressLevels = {
+    1: { emoji: '😊', text: 'Very Calm & Relaxed', color: '#00D4AA' },
+    2: { emoji: '😌', text: 'Calm & Focused', color: '#00D4AA' },
+    3: { emoji: '🙂', text: 'Comfortable & Steady', color: '#00D4AA' },
+    4: { emoji: '😐', text: 'Slightly Tense', color: '#FFC371' },
+    5: { emoji: '😕', text: 'Moderate Stress', color: '#FFC371' },
+    6: { emoji: '😟', text: 'Getting Stressed', color: '#FFC371' },
+    7: { emoji: '😰', text: 'Stressed', color: '#FF6B9D' },
+    8: { emoji: '😨', text: 'Very Stressed', color: '#FF6B9D' },
+    9: { emoji: '😱', text: 'Highly Stressed', color: '#FF6B9D' },
+    10: { emoji: '😵', text: 'Overwhelmed', color: '#FF6B9D' }
+  };
+
+  // Function to update stress UI with animation (including circular gauge)
+  function updateStressUI(level, animated = true) {
+    const stressData = stressLevels[level];
+    
+    // Update global current stress level
+    currentStressLevel = level;
+    
+    // Update emoji with smooth transition
+    stressEmoji.style.transition = 'all 0.3s ease';
+    stressEmoji.textContent = stressData.emoji;
+    
+    // Update text with smooth color transition
+    stressLevelText.style.transition = 'all 0.5s ease';
+    stressLevelText.textContent = stressData.text;
+    stressLevelText.style.background = `linear-gradient(135deg, ${stressData.color}, #FFC371)`;
+    stressLevelText.style.webkitBackgroundClip = 'text';
+    stressLevelText.style.webkitTextFillColor = 'transparent';
+    stressLevelText.style.backgroundClip = 'text';
+    
+    // Update score text with smooth transition
+    if (stressScoreText) {
+      stressScoreText.style.transition = 'all 0.3s ease';
+      stressScoreText.textContent = level;
+    }
+    
+    // Update circular gauge with smooth color transitions
+    if (stressGaugeCircle) {
+      const circumference = 534; // 2 * PI * 85
+      const offset = circumference - (level / 10) * circumference;
+      
+      // Smooth transition for gauge
+      stressGaugeCircle.style.transition = 'stroke-dashoffset 0.6s ease, stroke 0.5s ease';
+      stressGaugeCircle.style.strokeDashoffset = offset;
+      
+      // Dynamic gradient color based on stress level (smooth transitions)
+      let gaugeColor;
+      if (level <= 3) {
+        // Blue to green gradient for calm states
+        gaugeColor = '#00D4AA';
+      } else if (level <= 4) {
+        gaugeColor = '#00C9A7';
+      } else if (level <= 5) {
+        gaugeColor = '#FFD700';
+      } else if (level <= 6) {
+        gaugeColor = '#FFC371';
+      } else if (level <= 7) {
+        gaugeColor = '#FFB347';
+      } else if (level <= 8) {
+        gaugeColor = '#FF8C94';
+      } else {
+        // Red gradient for high stress
+        gaugeColor = '#FF6B9D';
+      }
+      
+      stressGaugeCircle.setAttribute('stroke', gaugeColor);
+    }
+    
+    if (animated) {
+      // Add bounce animation to emoji
+      stressEmoji.style.animation = 'none';
+      setTimeout(() => {
+        stressEmoji.style.animation = 'bounce 0.5s ease';
+      }, 10);
+      
+      // Add pulse animation to score
+      if (stressScoreText) {
+        stressScoreText.style.animation = 'none';
+        setTimeout(() => {
+          stressScoreText.style.animation = 'pulse 0.5s ease';
+        }, 10);
+      }
+    }
+    
+  }
+
+  // === Stress Tracker UI Elements ===
+  const stressTipsContent = document.getElementById('stressTipsContent');
+  const stressTipsTitle = document.getElementById('stressTipsTitle');
+  const stressAnalysisReason = document.getElementById('stressAnalysisReason');
+  const reasonText = document.getElementById('reasonText');
+  const stressTipsDiv = document.getElementById('stressTips');
+  const stressVoiceBtn = document.getElementById('stressVoiceBtn');
+  
+  // === Voice-Based Stress Detection in Stress Tracker ===
+  let stressRecognition = null;
+  let isStressListening = false;
+
+  // Check if button exists and speech recognition is supported
+  if (stressVoiceBtn && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    stressRecognition = new SpeechRecognition();
+    stressRecognition.continuous = false;
+    stressRecognition.interimResults = false;
+    stressRecognition.lang = 'en-US';
+
+    stressRecognition.onstart = () => {
+      console.log('[Stress Voice] Started listening');
+      isStressListening = true;
+      if (stressVoiceBtn) {
+        stressVoiceBtn.style.background = 'linear-gradient(135deg, #FF6B9D, #FFC371)';
+        stressVoiceBtn.innerHTML = '<span style="font-size: 20px;">🎤</span><span>Listening...</span>';
+      }
+      
+      // Show real-time status
+      const realTimeStatus = document.getElementById('realTimeAnalysisStatus');
+      const progressBar = document.getElementById('analysisProgressBar');
+      if (realTimeStatus) {
+        realTimeStatus.style.display = 'block';
+        setTimeout(() => {
+          if (progressBar) progressBar.style.width = '20%';
+        }, 100);
+      }
+    };
+
+    stressRecognition.onresult = async (event) => {
+      const transcript = event.results[0][0].transcript;
+      console.log('[Stress Voice] Transcript:', transcript);
+      
+      // Analyze stress from this voice input (from stress tracker)
+      await analyzeStressFromVoice(transcript, true);
+    };
+
+    stressRecognition.onerror = (event) => {
+      console.error('[Stress Voice] Error:', event.error);
+      isStressListening = false;
+      if (stressVoiceBtn) {
+        stressVoiceBtn.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+        stressVoiceBtn.innerHTML = '<span style="font-size: 20px;">🎤</span><span>Speak to Detect Stress</span>';
+      }
+      
+      const realTimeStatus = document.getElementById('realTimeAnalysisStatus');
+      if (realTimeStatus) {
+        realTimeStatus.style.display = 'none';
+      }
+      
+      if (event.error === 'no-speech') {
+        alert('No speech detected. Please try again.');
+      } else if (event.error === 'not-allowed') {
+        alert('Microphone access denied. Please allow microphone access in browser settings.');
+      }
+    };
+
+    stressRecognition.onend = () => {
+      console.log('[Stress Voice] Ended listening');
+      isStressListening = false;
+      if (stressVoiceBtn) {
+        stressVoiceBtn.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+        stressVoiceBtn.innerHTML = '<span style="font-size: 20px;">🎤</span><span>Speak to Detect Stress</span>';
+      }
+    };
+
+    stressVoiceBtn.addEventListener('click', function() {
+      console.log('[Stress Voice] Button clicked, isListening:', isStressListening);
+      console.log('[Stress Voice] Recognition object:', stressRecognition);
+      
+      if (isStressListening) {
+        console.log('[Stress Voice] Stopping recognition...');
+        stressRecognition.stop();
+      } else {
+        try {
+          console.log('[Stress Voice] Starting recognition...');
+          stressRecognition.start();
+        } catch (error) {
+          console.error('[Stress Voice] Start error:', error);
+          alert('Error starting voice recognition: ' + error.message);
+        }
+      }
+    });
+    
+    console.log('[Stress Voice] Voice button initialized successfully');
+  } else {
+    if (stressVoiceBtn) {
+      stressVoiceBtn.style.display = 'none';
+    }
+    console.warn('[Stress Voice] Speech recognition not supported or button not found');
+  }
+
+
+  // Function to update recommendations dynamically
+  function updateRecommendations(score, message, recommendations, reason, youtubeVideos = null) {
+    // Update border color based on stress level
+    if (score > 7) {
+      stressTipsDiv.style.borderLeftColor = '#FF6B9D';
+      stressTipsTitle.textContent = '🆘 Stress Relief - Take Action Now';
+    } else if (score > 5) {
+      stressTipsDiv.style.borderLeftColor = '#FFC371';
+      stressTipsTitle.textContent = '⚠️ Stress Management Tips';
+    } else if (score > 3) {
+      stressTipsDiv.style.borderLeftColor = '#00D4AA';
+      stressTipsTitle.textContent = '✅ You\'re Doing Great!';
+    } else {
+      stressTipsDiv.style.borderLeftColor = '#00D4AA';
+      stressTipsTitle.textContent = '🌟 Excellent Mental State!';
+    }
+    
+    // Update content with recommendations
+    let html = `<div style="padding: var(--space-sm); background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(255, 107, 157, 0.1)); border-radius: var(--radius-sm); margin-bottom: var(--space-md); font-weight: 500; color: #667eea;">
+      ${message}
+    </div>`;
+    
+    if (recommendations && recommendations.length > 0) {
+      html += '<ul style="margin: 0; padding-left: 20px; line-height: 2;">';
+      recommendations.forEach(rec => {
+        html += `<li style="margin-bottom: 8px; animation: fadeIn 0.5s ease;">${rec}</li>`;
+      });
+      html += '</ul>';
+    }
+    
+    stressTipsContent.innerHTML = html;
+    
+    // Show analysis reason
+    if (reason) {
+      reasonText.textContent = reason;
+      stressAnalysisReason.style.display = 'block';
+    }
+    
+    // Add fade-in animation
+    stressTipsDiv.style.animation = 'fadeIn 0.5s ease';
+    
+    // Show YouTube videos if provided from backend or if stress level is above 5
+    if (youtubeVideos && youtubeVideos.length > 0) {
+      showStressReliefVideosFromBackend(youtubeVideos);
+    } else if (score > 5) {
+      showStressReliefVideos(score);
+    } else {
+      hideStressReliefVideos();
+    }
+  }
+
+  // Function to show stress relief YouTube videos
+  function showStressReliefVideos(stressLevel) {
+    const videosSection = document.getElementById('stressVideosSection');
+    const videosContent = document.getElementById('stressVideosContent');
+    
+    // Define video recommendations based on stress level
+    let videos = [];
+    
+    if (stressLevel > 7) {
+      // High stress - calming and breathing exercises
+      videos = [
+        {
+          title: "5-Minute Breathing Exercise for Anxiety Relief",
+          channel: "Goodful",
+          thumbnail: "https://img.youtube.com/vi/odADwWzHR24/mqdefault.jpg",
+          url: "https://www.youtube.com/watch?v=odADwWzHR24",
+          duration: "5:00",
+          description: "Quick breathing technique to reduce anxiety"
+        },
+        {
+          title: "10 Minute Guided Meditation for Stress Relief",
+          channel: "The Mindful Movement",
+          thumbnail: "https://img.youtube.com/vi/z6X5oEIg6Ak/mqdefault.jpg",
+          url: "https://www.youtube.com/watch?v=z6X5oEIg6Ak",
+          duration: "10:23",
+          description: "Calm your mind with guided meditation"
+        },
+        {
+          title: "Yoga for Stress Relief - 15 Minute Practice",
+          channel: "Yoga With Adriene",
+          thumbnail: "https://img.youtube.com/vi/4pKly2JojMw/mqdefault.jpg",
+          url: "https://www.youtube.com/watch?v=4pKly2JojMw",
+          duration: "15:42",
+          description: "Gentle yoga to release tension"
+        }
+      ];
+    } else {
+      // Moderate stress - energizing and relaxing exercises
+      videos = [
+        {
+          title: "5 Minute Desk Yoga - Stress Relief at Work",
+          channel: "Yoga With Adriene",
+          thumbnail: "https://img.youtube.com/vi/lEQHYvTLdGg/mqdefault.jpg",
+          url: "https://www.youtube.com/watch?v=lEQHYvTLdGg",
+          duration: "5:31",
+          description: "Quick yoga stretches for desk workers"
+        },
+        {
+          title: "10 Minute Morning Yoga for Energy",
+          channel: "Yoga With Adriene",
+          thumbnail: "https://img.youtube.com/vi/VaoV1PrYft4/mqdefault.jpg",
+          url: "https://www.youtube.com/watch?v=VaoV1PrYft4",
+          duration: "10:15",
+          description: "Energizing morning routine"
+        },
+        {
+          title: "Relaxing Music for Stress Relief",
+          channel: "Yellow Brick Cinema",
+          thumbnail: "https://img.youtube.com/vi/1ZYbU82GVz4/mqdefault.jpg",
+          url: "https://www.youtube.com/watch?v=1ZYbU82GVz4",
+          duration: "3:00:00",
+          description: "Peaceful background music for studying"
+        }
+      ];
+    }
+    
+    // Generate HTML for videos
+    let html = '';
+    videos.forEach(video => {
+      html += `
+        <div style="background: #f8f9fa; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent;" 
+             onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(102, 126, 234, 0.2)'"
+             onmouseout="this.style.borderColor='transparent'; this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+             onclick="window.open('${video.url}', '_blank')">
+          <div style="position: relative; padding-bottom: 56.25%; background: #000;">
+            <img src="${video.thumbnail}" alt="${video.title}" 
+                 style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255, 0, 0, 0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">
+              ▶
+            </div>
+            <div style="position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.8); color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600;">
+              ${video.duration}
+            </div>
+          </div>
+          <div style="padding: var(--space-md);">
+            <h5 style="margin: 0 0 var(--space-xs) 0; font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.4;">
+              ${video.title}
+            </h5>
+            <p style="margin: 0 0 var(--space-xs) 0; font-size: 12px; color: var(--text-secondary);">
+              ${video.channel}
+            </p>
+            <p style="margin: 0; font-size: 11px; color: #999;">
+              ${video.description}
+            </p>
+          </div>
+        </div>
+      `;
+    });
+    
+    videosContent.innerHTML = html;
+    videosSection.style.display = 'block';
+    
+    // Scroll to videos section smoothly
+    setTimeout(() => {
+      videosSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 300);
+  }
+
+  // Function to show stress relief videos from backend response
+  function showStressReliefVideosFromBackend(videos) {
+    const videosSection = document.getElementById('stressVideosSection');
+    const videosContent = document.getElementById('stressVideosContent');
+    
+    if (!videos || videos.length === 0) {
+      hideStressReliefVideos();
+      return;
+    }
+    
+    // Generate HTML for videos from backend
+    let html = '';
+    videos.forEach(video => {
+      html += `
+        <div style="background: #f8f9fa; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent;" 
+             onmouseover="this.style.borderColor='#667eea'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(102, 126, 234, 0.2)'"
+             onmouseout="this.style.borderColor='transparent'; this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+             onclick="window.open('${video.url}', '_blank')">
+          <div style="position: relative; padding-bottom: 56.25%; background: #000;">
+            <img src="${video.thumbnail}" alt="${video.title}" 
+                 style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255, 0, 0, 0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">
+              ▶
+            </div>
+            <div style="position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.8); color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600;">
+              ${video.duration}
+            </div>
+          </div>
+          <div style="padding: var(--space-md);">
+            <h5 style="margin: 0 0 var(--space-xs) 0; font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.4;">
+              ${video.title}
+            </h5>
+          </div>
+        </div>
+      `;
+    });
+    
+    videosContent.innerHTML = html;
+    videosSection.style.display = 'block';
+    
+    // Scroll to videos section smoothly
+    setTimeout(() => {
+      videosSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 300);
+  }
+
+  // Function to hide stress relief videos
+  function hideStressReliefVideos() {
+    const videosSection = document.getElementById('stressVideosSection');
+    videosSection.style.display = 'none';
+  }
+
+  // === Auto-Detect Stress from Voice Input (Academic Query or Stress Tracker) ===
+  async function analyzeStressFromVoice(transcript, fromStressTracker = false) {
+    try {
+      console.log('[Auto Stress] Analyzing:', transcript);
+      
+      // Open stress tracker modal if not already open
+      const modal = document.getElementById('stressLevelModal');
+      if (!modal || modal.style.display !== 'flex') {
+        if (modal) {
+          modal.style.display = 'flex';
+          console.log('[Auto Stress] Opened stress tracker modal');
+        } else {
+          console.error('[Auto Stress] Modal element not found!');
+        }
+      }
+      
+      // Show real-time analysis status
+      const realTimeStatus = document.getElementById('realTimeAnalysisStatus');
+      const progressBar = document.getElementById('analysisProgressBar');
+      
+      if (realTimeStatus) {
+        realTimeStatus.style.display = 'block';
+        // Animate progress bar
+        setTimeout(() => {
+          if (progressBar) progressBar.style.width = '30%';
+        }, 100);
+      }
+      
+      // Hide auto-detected badge initially
+      if (autoDetectedBadge) {
+        autoDetectedBadge.style.display = 'none';
+      }
+      
+      // Send to backend for analysis
+      console.log('[Auto Stress] Sending to backend:', transcript);
+      const response = await fetch('/analyze-stress', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text: transcript})
+      });
+      
+      // Progress to 70%
+      if (progressBar) progressBar.style.width = '70%';
+      
+      if (!response.ok) {
+        throw new Error(`Backend returned ${response.status}: ${response.statusText}`);
+      }
+      
+      const data = await response.json();
+      console.log('[Auto Stress] Backend response:', data);
+      console.log('[Auto Stress] Stress score received:', data.stress_score);
+      
+      // Validate stress score
+      if (!data.stress_score || data.stress_score < 1 || data.stress_score > 10) {
+        console.error('[Auto Stress] Invalid stress score:', data.stress_score);
+        throw new Error('Invalid stress score from backend');
+      }
+      
+      // Complete progress bar
+      if (progressBar) progressBar.style.width = '100%';
+      
+      // Hide analysis status after a moment
+      setTimeout(() => {
+        if (realTimeStatus) {
+          realTimeStatus.style.animation = 'fadeOut 0.3s ease';
+          setTimeout(() => {
+            realTimeStatus.style.display = 'none';
+            realTimeStatus.style.animation = '';
+            if (progressBar) progressBar.style.width = '0%';
+          }, 300);
+        }
+      }, 500);
+      
+      // Show auto-detected badge
+      if (autoDetectedBadge) {
+        setTimeout(() => {
+          autoDetectedBadge.style.display = 'block';
+        }, 800);
+      }
+      
+      // Get current level from global tracker
+      const startLevel = currentStressLevel;
+      const targetLevel = data.stress_score;
+      
+      console.log(`[Auto Stress] Animating from ${startLevel} to ${targetLevel}`);
+      
+      // Smooth animation for stress level
+      let step = 0;
+      const steps = 30;
+      const increment = (targetLevel - startLevel) / steps;
+      let animatedLevel = startLevel;
+      
+      const animateStress = setInterval(() => {
+        step++;
+        animatedLevel += increment;
+        const roundedLevel = Math.round(animatedLevel);
+        updateStressUI(roundedLevel, false);
+        
+        if (step >= steps) {
+          clearInterval(animateStress);
+          updateStressUI(targetLevel, true);
+          
+          // Update recommendations with YouTube videos from backend
+          updateRecommendations(data.stress_score, data.message, data.recommendations, data.reason, data.youtube_videos);
+        }
+      }, 20);
+      
+    } catch (error) {
+      console.error('[Auto Stress] Error:', error);
+      
+      // Hide analysis status on error
+      const realTimeStatus = document.getElementById('realTimeAnalysisStatus');
+      if (realTimeStatus) {
+        realTimeStatus.style.display = 'none';
+      }
+      
+      // Show error message to user
+      const stressTipsContent = document.getElementById('stressTipsContent');
+      if (stressTipsContent) {
+        stressTipsContent.innerHTML = `
+          <div style="padding: var(--space-md); background: #fff3cd; border-radius: var(--radius-sm); color: #856404; border: 1px solid #ffeaa7;">
+            <strong>⚠️ Analysis Error</strong><br>
+            ${error.message}<br><br>
+            <strong>Troubleshooting:</strong><br>
+            • Check if Ollama is running (run: <code>ollama serve</code>)<br>
+            • Ensure the AI model is loaded<br>
+            • Check browser console for details<br>
+            • Try speaking again with more emotional keywords
+          </div>
+        `;
+      }
+    }
+  }
+
+  // === Summarize Notes Chat Logic (Enhanced) ===
+  const summarizeChat = document.getElementById('summarizeMessages');
+  const summarizeBtn = document.getElementById('sendSummarize');
+  const notesInput = document.getElementById('userNotes');
+  const fileInput = document.getElementById('fileInput');
+  const fileNameDisplay = document.getElementById('fileNameDisplay');
+  const downloadPDFBtn = document.getElementById('downloadPDF');
+  let lastSummary = '';
+
+  function appendSummaryMessage(sender, text, options = {}) {
+    const msg = document.createElement('div');
+    msg.className = sender === 'user' ? 'summaryUserMsg' : 'summaryBotMsg';
+    msg.textContent = text;
+    
+    if (options.cached) {
+      const cacheTag = document.createElement('span');
+      cacheTag.className = 'cacheIndicator';
+      cacheTag.textContent = '⚡ Cached';
+      msg.appendChild(cacheTag);
+    }
+    
+    summarizeChat.appendChild(msg);
+    summarizeChat.scrollTop = summarizeChat.scrollHeight;
+    
+    if (options.isDownloadable && sender === 'bot') {
+      lastSummary = text;
+      downloadPDFBtn.style.display = 'inline-block';
+    }
+    
+    return msg;
+  }
+
+  function showSummaryProgress(message = 'Processing...') {
+    const progressContainer = document.createElement('div');
+    progressContainer.id = 'summaryProgress';
+    progressContainer.style.padding = '10px';
+    progressContainer.innerHTML = `
+      <div style="font-size:13px; color:#667eea; font-weight:500; margin-bottom:5px;">
+        <span style="display:inline-block; animation:pulse 1.5s ease-in-out infinite;">⚡</span> ${message}
+      </div>
+      <div class="progressBar">
+        <div class="progressFill" id="progressFill"></div>
+      </div>
+      <div style="font-size:11px; color:#999; margin-top:5px;">
+        💡 Large documents are processed in chunks for better results
+      </div>
+    `;
+    summarizeChat.appendChild(progressContainer);
+    summarizeChat.scrollTop = summarizeChat.scrollHeight;
+    return progressContainer;
+  }
+
+  function updateProgress(percent) {
+    const fill = document.getElementById('progressFill');
+    if (fill) fill.style.width = percent + '%';
+  }
+
+  function removeSummaryProgress() {
+    const progress = document.getElementById('summaryProgress');
+    if (progress) progress.remove();
+  }
+
+  async function pollTaskStatus(taskId) {
+    return new Promise((resolve, reject) => {
+      const interval = setInterval(async () => {
+        try {
+          const res = await fetch(`/task-status/${taskId}`);
+          const data = await res.json();
+          
+          updateProgress(data.progress);
+          
+          if (data.status === 'completed') {
+            clearInterval(interval);
+            resolve(data.result);
+          } else if (data.status === 'failed') {
+            clearInterval(interval);
+            reject(new Error(data.error));
+          }
+        } catch (err) {
+          clearInterval(interval);
+          reject(err);
+        }
+      }, 1000);
+    });
+  }
+
+  // Handle file selection with progress tracking
+  fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    fileNameDisplay.textContent = `Selected: ${file.name}`;
+    appendSummaryMessage('user', `Uploaded: ${file.name}`);
+    
+    const formData = new FormData();
+    formData.append('file', file);
+    
+    // Show progress for all files
+    const isLargeFile = file.size > 1024 * 1024; // > 1MB
+    
+    // Always show thinking indicator
+    const thinkingMsg = appendSummaryMessage('bot', '🤔 Thinking...');
+    
+    try {
+      // Use async mode for large files
+      const url = isLargeFile ? '/summarize?async=true' : '/summarize';
+      const res = await fetch(url, {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      
+      // Remove thinking message
+      thinkingMsg.remove();
+      
+      if (data.task_id) {
+        // Async processing - poll for status
+        const progressContainer = showSummaryProgress('Processing...');
+        try {
+          const summary = await pollTaskStatus(data.task_id);
+          removeSummaryProgress();
+          appendSummaryMessage('bot', summary, {isDownloadable: true});
+          lastSummary = summary;
+          downloadPDFBtn.style.display = 'inline-block';
+        } catch (err) {
+          removeSummaryProgress();
+          appendSummaryMessage('bot', `Error: ${err.message}`);
+        }
+      } else {
+        // Sync processing
+        appendSummaryMessage('bot', data.summary, {isDownloadable: true, cached: data.cached});
+        lastSummary = data.summary;
+        downloadPDFBtn.style.display = 'inline-block';
+      }
+    } catch (err) {
+      thinkingMsg.remove();
+      appendSummaryMessage('bot', "Error: Could not process the file. " + err.message);
+    }
+    
+    fileInput.value = '';
+    fileNameDisplay.textContent = '';
+  });
+
+  // Handle text summarization with progress
+  summarizeBtn.onclick = async () => {
+    const notes = notesInput.value.trim();
+    if (!notes) return;
+    
+    appendSummaryMessage('user', notes);
+    notesInput.value = '';
+    
+    const isLargeText = notes.length > 5000;
+    
+    // Always show thinking indicator
+    const thinkingMsg = appendSummaryMessage('bot', '🤔 Thinking...');
+    
+    try {
+      // Use async mode for large texts
+      const url = isLargeText ? '/summarize?async=true' : '/summarize';
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({notes})
+      });
+      const data = await res.json();
+      
+      // Remove thinking message
+      thinkingMsg.remove();
+      
+      if (data.task_id) {
+        // Async processing - poll for status
+        const progressContainer = showSummaryProgress('Processing...');
+        try {
+          const summary = await pollTaskStatus(data.task_id);
+          removeSummaryProgress();
+          appendSummaryMessage('bot', summary, {isDownloadable: true});
+          lastSummary = summary;
+          downloadPDFBtn.style.display = 'inline-block';
+        } catch (err) {
+          removeSummaryProgress();
+          appendSummaryMessage('bot', `Error: ${err.message}`);
+        }
+      } else {
+        // Sync processing
+        appendSummaryMessage('bot', data.summary, {isDownloadable: true, cached: data.cached});
+        lastSummary = data.summary;
+        downloadPDFBtn.style.display = 'inline-block';
+      }
+    } catch (err) {
+      thinkingMsg.remove();
+      appendSummaryMessage('bot', "Error: Could not reach the server. " + err.message);
+    }
+  };
+
+  // === Camera Functionality ===
+  const cameraModal = document.getElementById('cameraModal');
+  const cameraVideo = document.getElementById('cameraVideo');
+  const cameraCanvas = document.getElementById('cameraCanvas');
+  const openCameraBtn = document.getElementById('openCamera');
+  const closeCameraBtn = document.getElementById('closeCamera');
+  const captureBtn = document.getElementById('captureBtn');
+  let cameraStream = null;
+
+  openCameraBtn.onclick = async () => {
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      cameraVideo.srcObject = cameraStream;
+      cameraModal.style.display = 'flex';
+    } catch (err) {
+      alert('Camera access denied or not available. Please check permissions.');
+    }
+  };
+
+  closeCameraBtn.onclick = () => {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream = null;
+    }
+    cameraModal.style.display = 'none';
+  };
+
+  captureBtn.onclick = async () => {
+    const context = cameraCanvas.getContext('2d');
+    cameraCanvas.width = cameraVideo.videoWidth;
+    cameraCanvas.height = cameraVideo.videoHeight;
+    context.drawImage(cameraVideo, 0, 0);
+    
+    cameraCanvas.toBlob(async (blob) => {
+      const file = new File([blob], 'captured_notes.jpg', { type: 'image/jpeg' });
+      
+      // Close camera
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      cameraModal.style.display = 'none';
+      
+      // Upload captured image
+      appendSummaryMessage('user', 'Captured image from camera');
+      const progressContainer = showSummaryProgress('Processing captured image...');
+      
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      try {
+        const res = await fetch('/summarize', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        
+        removeSummaryProgress();
+        
+        if (data.task_id) {
+          // Async processing
+          try {
+            const summary = await pollTaskStatus(data.task_id);
+            appendSummaryMessage('bot', summary, {isDownloadable: true});
+            lastSummary = summary;
+            downloadPDFBtn.style.display = 'inline-block';
+          } catch (err) {
+            appendSummaryMessage('bot', `Error: ${err.message}`);
+          }
+        } else {
+          appendSummaryMessage('bot', data.summary, {isDownloadable: true, cached: data.cached});
+          lastSummary = data.summary;
+          downloadPDFBtn.style.display = 'inline-block';
+        }
+      } catch (err) {
+        removeSummaryProgress();
+        appendSummaryMessage('bot', "Error: Could not process the captured image.");
+      }
+    }, 'image/jpeg');
+  };
+
+  // === PDF Download Functionality ===
+  downloadPDFBtn.onclick = async () => {
+    if (!lastSummary) {
+      alert('No summary available to download.');
+      return;
+    }
+    
+    try {
+      const res = await fetch('/export-pdf', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          content: lastSummary,
+          title: 'AI Sakhi - Notes Summary'
+        })
+      });
+      
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AI_Sakhi_Summary_${Date.now()}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        
+        appendSummaryMessage('bot', '✅ PDF downloaded successfully!');
+      } else {
+        alert('Failed to generate PDF.');
+      }
+    } catch (err) {
+      alert('Error downloading PDF: ' + err.message);
+    }
+  };
+</script>
+</body>
+</html>
